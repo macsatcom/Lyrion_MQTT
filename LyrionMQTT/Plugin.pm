@@ -42,7 +42,7 @@ sub initPlugin {
 		client_id        => '',
 		topic_prefix     => 'lyrion',
 		base_url         => '',
-		discovery        => 1,
+		discovery        => 0,
 		discovery_prefix => 'homeassistant',
 	});
 

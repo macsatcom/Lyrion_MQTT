@@ -49,7 +49,7 @@ publish time; it is not updated continuously.
 
 ## Home Assistant
 
-When discovery is on, each player appears as a device with these entities:
+Discovery is off by default; tick **Home Assistant discovery** in the plugin settings to enable it. Each player then appears as a device with these entities:
 Now playing (track details as attributes), Title, Artist, Album, Source, Mode,
 Volume, Power, Playing, and Artwork (image).
 
