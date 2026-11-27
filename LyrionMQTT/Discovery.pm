@@ -73,7 +73,6 @@ sub publish {
 
 	my $device = {
 		identifiers  => [ "lyrionmqtt_$id" ],
-		connections  => [ [ 'mac', lc($client->id) ] ],
 		name         => $client->name,
 		model        => $client->modelName || $client->model,
 		manufacturer => 'Lyrion Music Server',
