@@ -149,6 +149,9 @@ sub baseUrl {
 	if (!$base) {
 		$base = 'http://' . Slim::Utils::Network::serverAddr() . ':' . ($serverPrefs->get('httpport') || 9000);
 	}
+	$base =~ s/^\s+|\s+$//g;
+	# Users often enter "host:port"; HA rejects URLs without a scheme.
+	$base = "http://$base" unless $base =~ m{^https?://}i;
 	$base =~ s{/+$}{};
 	return $base;
 }
