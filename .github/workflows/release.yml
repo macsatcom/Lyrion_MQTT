@@ -1,0 +1,33 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches install.xml version
+        run: |
+          V=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' LyrionMQTT/install.xml | head -1)
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != install.xml v$V"; exit 1; }
+
+      - name: Perl syntax check
+        run: |
+          scripts/check.sh
+
+      - name: Build
+        run: scripts/build.sh "$GITHUB_REPOSITORY"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/repo.xml \
+            --title "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,38 @@
+[% PROCESS settings/header.html %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_STATUS" desc="" %]
+		[% IF mqtt_connected %][% "PLUGIN_LYRIONMQTT_CONNECTED" | string %][% ELSE %][% "PLUGIN_LYRIONMQTT_DISCONNECTED" | string %][% END %]
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_HOST" desc="PLUGIN_LYRIONMQTT_HOST_DESC" %]
+		<input type="text" class="stdedit" name="pref_host" id="pref_host" value="[% prefs.pref_host | html %]" size="40">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_PORT" desc="PLUGIN_LYRIONMQTT_PORT_DESC" %]
+		<input type="text" class="stdedit" name="pref_port" id="pref_port" value="[% prefs.pref_port | html %]" size="6">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_AUTH" desc="PLUGIN_LYRIONMQTT_AUTH_DESC" %]
+		<input type="text" class="stdedit" name="pref_username" id="pref_username" value="[% prefs.pref_username | html %]" size="20" autocomplete="off">
+		<input type="password" class="stdedit" name="pref_password" id="pref_password" value="[% prefs.pref_password | html %]" size="20" autocomplete="new-password">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_CLIENTID" desc="PLUGIN_LYRIONMQTT_CLIENTID_DESC" %]
+		<input type="text" class="stdedit" name="pref_client_id" id="pref_client_id" value="[% prefs.pref_client_id | html %]" size="23" maxlength="23">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_PREFIX" desc="PLUGIN_LYRIONMQTT_PREFIX_DESC" %]
+		<input type="text" class="stdedit" name="pref_topic_prefix" id="pref_topic_prefix" value="[% prefs.pref_topic_prefix | html %]" size="20">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_BASEURL" desc="PLUGIN_LYRIONMQTT_BASEURL_DESC" %]
+		<input type="text" class="stdedit" name="pref_base_url" id="pref_base_url" value="[% prefs.pref_base_url | html %]" size="40">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_LYRIONMQTT_DISCOVERY" desc="PLUGIN_LYRIONMQTT_DISCOVERY_DESC" %]
+		<input type="checkbox" name="pref_discovery" id="pref_discovery" value="1" [% IF prefs.pref_discovery %]checked="checked"[% END %]>
+		<label for="pref_discovery">[% "PLUGIN_LYRIONMQTT_ENABLED" | string %]</label>
+		<input type="text" class="stdedit" name="pref_discovery_prefix" id="pref_discovery_prefix" value="[% prefs.pref_discovery_prefix | html %]" size="20">
+	[% END %]
+
+[% PROCESS settings/footer.html %]

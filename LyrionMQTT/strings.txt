@@ -1,0 +1,59 @@
+PLUGIN_LYRIONMQTT
+	EN	Lyrion MQTT
+
+PLUGIN_LYRIONMQTT_DESC
+	EN	Publishes player state and now-playing information to an MQTT broker, with optional Home Assistant discovery.
+
+PLUGIN_LYRIONMQTT_HOST
+	EN	Broker host
+
+PLUGIN_LYRIONMQTT_HOST_DESC
+	EN	Hostname or IP address of the MQTT broker. Leave empty to disable publishing. Use an IP address to avoid blocking DNS lookups.
+
+PLUGIN_LYRIONMQTT_PORT
+	EN	Broker port
+
+PLUGIN_LYRIONMQTT_PORT_DESC
+	EN	Usually 1883.
+
+PLUGIN_LYRIONMQTT_AUTH
+	EN	Username / password
+
+PLUGIN_LYRIONMQTT_AUTH_DESC
+	EN	Optional. Note: credentials are sent unencrypted (no TLS support yet).
+
+PLUGIN_LYRIONMQTT_CLIENTID
+	EN	Client ID
+
+PLUGIN_LYRIONMQTT_CLIENTID_DESC
+	EN	MQTT client identifier. Leave empty for an automatic, stable ID.
+
+PLUGIN_LYRIONMQTT_PREFIX
+	EN	Topic prefix
+
+PLUGIN_LYRIONMQTT_PREFIX_DESC
+	EN	Base topic. Messages are published under PREFIX/status and PREFIX/&lt;player-mac&gt;/state|event|availability.
+
+PLUGIN_LYRIONMQTT_BASEURL
+	EN	Artwork base URL
+
+PLUGIN_LYRIONMQTT_BASEURL_DESC
+	EN	Base URL used to make artwork links absolute, e.g. http://192.168.1.10:9000. Leave empty to detect automatically.
+
+PLUGIN_LYRIONMQTT_DISCOVERY
+	EN	Home Assistant discovery
+
+PLUGIN_LYRIONMQTT_DISCOVERY_DESC
+	EN	Publish Home Assistant MQTT discovery configs, so each player shows up as a device. The prefix is normally "homeassistant".
+
+PLUGIN_LYRIONMQTT_ENABLED
+	EN	Enabled
+
+PLUGIN_LYRIONMQTT_STATUS
+	EN	Connection status
+
+PLUGIN_LYRIONMQTT_CONNECTED
+	EN	Connected
+
+PLUGIN_LYRIONMQTT_DISCONNECTED
+	EN	Not connected
